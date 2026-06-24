@@ -56,6 +56,8 @@ ServerEvents.recipes(event => {
   event.remove({output: 'chicken_roost:c_pigiron'})
   event.remove({output: 'chicken_roost:c_salt'})
 
+  event.remove({id: 'chicken_roost:basic_breeding/nonparents/c_n_string'})
+
   event.remove({id: 'chicken_roost:roost/tier1/roostv1_ink'})
   event.remove({id: 'chicken_roost:roost/tier1/roostv1_wool'})
   event.remove({id: 'chicken_roost:roost/tier2/roostv2_paper'})
@@ -326,4 +328,41 @@ ServerEvents.recipes(event => {
     }
   })
 
+  // String Chicken
+  event.custom({
+    "type": "chicken_roost:basic_breeding",
+    "food": {
+      "tag": "c:seeds/tier1orup"
+    },
+    "left-chicken": {
+      "item": "chicken_roost:c_black"
+    },
+    "right-chicken": {
+      "tag": "c:chickens/wood"
+    },
+    "time": 20,
+    "output": {
+      "item": "chicken_roost:c_string"
+    }
+  })
+
+})
+
+EntityEvents.spawned(event => {
+    if (event.level.clientSide) return
+
+    const entity = event.entity
+    const entityId = entity.type
+
+    if (entityId === 'chicken_roost:c_ink') {
+
+        let black = event.level.createEntity('chicken_roost:c_black')
+
+        if (black) {
+            black.setPosition(entity.x, entity.y, entity.z)
+            black.spawn()
+        }
+
+        event.cancel()
+    }
 })
