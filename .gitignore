@@ -1,0 +1,22 @@
+# Ignore everything in the Minecraft instance root by default
+/*
+
+# Track only modpack files and folders
+!.gitignore
+!.gitattributes
+!README.md
+!serverpack - mods to remove.txt
+!config/
+!defaultconfigs/
+!kubejs/
+
+# Ignore per-world JEI data, auto-updated caches, and local client preferences inside config/
+config/jei/world/
+config/brandon3055/contributors.json
+config/brandon3055/contributors.json.etag
+config/brandon3055/hud_settings.json
+config/oculus.properties
+config/embeddium-options.json
+config/DistantHorizons.toml
+config/MouseTweaks.cfg
+config/lightoverlay.properties
